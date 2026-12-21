@@ -10,7 +10,293 @@
 
 */
 
+/* Фон берётся из трёх градиентов и остаётся на месте при прокрутке страницы. */
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-family: 'Inter-Variable', 'PressStart2P', sans-serif;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-attachment: fixed;
+  font-weight: 400;
+  color: var(--main-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ось wght задаёт толщину вариативного Inter, если браузер поддерживает это свойство. */
+@supports (font-variation-settings: 'wght' var(--default-font-weight)) {
+  .page {
+    font-variation-settings: 'wght' var(--default-font-weight);
+  }
+}
+
+/* Шапка и карточки используют одну переменную ширины из variables.css. */
+.header {
+  inline-size: var(--el-inline-size);
+  block-size: var(--header-block-size);
+  background-color: var(--el-bg-color);
+  border: 2px solid var(--main-color);
+  margin: 100px 0;
+  max-inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__title {
+  font-family: 'PressStart2P';
+  color: var(--main-color);
+  font-size: var(--header-title-font-size);
+  text-transform: uppercase;
+}
+
+.header__subtitle {
+  font-family: 'PressStart2P';
+  color: var(--main-color);
+  font-size: var(--header-subtitle-font-size);
+  text-transform: uppercase;
+}
+
+/* Grid ставит карточки в одну колонку, gap задаёт расстояние между ними. */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+
+/* Нижняя граница clamp сейчас около 375px, поэтому на экране 320px карточка может выступать за край. */
+.card {
+  background-color: var(--el-bg-color);
+  inline-size: var(--el-inline-size);
+  border: 2px solid var(--main-color);
+}
+
+.card__title {
+  font-weight: 700;
+  font-size: var(--card-title-font-size);
+  color: var(--main-color);
+  padding: 4px 10px;
+  line-height: 100%;
+}
+
+@supports (font-variation-settings: 'wght' var(--bold-font-weight)) {
+  .card__title {
+    font-variation-settings: 'wght' var(--bold-font-weight);
+  }
+}
+
+/* position: relative делает обёртку точкой отсчёта для лейбла поверх фото. */
+.card__image__wrapper {
+  inline-size: 100%;
+  position: relative;
+}
+
+/* Фото занимает всю ширину и сохраняет исходные пропорции за счёт height: auto. */
+.card__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Лейбл закреплён справа сверху. z-index поднимает его над изображением. */
+.card__label {
+  position: absolute;
+  z-index: 1;
+  top: 25px;
+  right: 25px;
+  color: var(--main-color);
+  font-size: 14px;
+  font-family: 'PressStart2P';
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 var(--image-title-text-stroke-color);
+  opacity: 0.7;
+  mix-blend-mode: hard-light;
+}
+
+/* Если браузер поддерживает обводку текста, она заменяет запасную тень. */
+@supports (-webkit-text-stroke: 1px var(--image-title-text-stroke-color)) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--image-title-text-stroke-color);
+    text-shadow: none;
+  }
+}
+
+/* nth-child выбирает картинку по номеру карточки. Восьмой фильтр сочетает три эффекта. */
+.card:nth-child(1) .card__image {
+  filter: sepia(0.5);
+}
+
+.card:nth-child(2) .card__image {
+  filter: grayscale(1);
+}
+
+.card:nth-child(3) .card__image {
+  filter: contrast(1.1);
+}
+
+.card:nth-child(4) .card__image {
+  filter: hue-rotate(60deg);
+}
+
+.card:nth-child(5) .card__image {
+  filter: saturate(1.6);
+}
+
+.card:nth-child(6) .card__image {
+  filter: hue-rotate(140deg);
+}
+
+.card:nth-child(7) .card__image {
+  filter: saturate(0.4);
+}
+
+.card:nth-child(8) .card__image {
+  filter: saturate(1.8) contrast(1.1) brightness(1.25);
+}
+
+.card__content {
+  margin: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+}
+
+.card__content__parag {
+  font-size: 18px;
+  color: var(--main-color);
+}
+
+.card__footer {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  margin: 0 25px 25px 25px;
+  gap: 12px;
+}
+
+/* У кнопки сердца рамка появляется при фокусе с клавиатуры. */
+.card__icon-button {
+  inline-size: 39px;
+  block-size: 34px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  outline: 2px solid transparent;
+  transition: outline-color 0.3s ease;
+}
+
+.card__icon-button:focus-visible {
+  outline: 2px solid var(--main-color);
+}
+
+/* Общий стиль кнопок Like, «Сохранить на память» и «ОК». */
+.button {
+  inline-size: 130px;
+  block-size: 38px;
+  background-color: transparent;
+  color: var(--main-color);
+  font-family: 'PressStart2P';
+  font-size: 14px;
+  line-height: 90%;
+  border: 2px solid var(--main-color);
+  position: relative;
+  overflow: hidden; /*overflow: hidden скрывает выступающий за кнопку слой.*/
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Тёмный слой начинается за левым краем кнопки и въезжает при наведении. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0; /*inset: 0 растягивает слой на всю кнопку*/
+  background-color: var(--main-color);
+  transform: translateX(-100%); /*translateX(-100%) сдвигает его влево на собственную ширину*/
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before { /*огда курсор наводится на кнопку, :hover меняет сдвиг на 0, а transition делает движение плавным за полсекунды*/
+  transform: translateX(0%);
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0px 0px var(--main-color);
+}
+
+/* difference меняет вид текста по мере того, как под ним движется тёмный слой. */
+.button__text {
+  position: relative;
+  color: var(--el-bg-color);
+  mix-blend-mode: difference;
+}
+
+.small__footer {
+  margin: 0 auto 100px auto;
+}
+
+.save__memory__button {
+  inline-size: 306px;
+  block-size: 84px;
+  background-color: var(--el-bg-color);
+}
+
+.save__memory__dialog {
+  max-inline-size: calc(100vw - 17px);
+}
+
+/* Атрибут open появляется после showModal(), и диалог получает свою раскладку. */
+.save__memory__dialog[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 30px 40px;
+}
+
+/* backdrop затемняет страницу позади открытого модального окна. */
+.save__memory__dialog[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.dialog__content {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.dialog__content svg {
+  flex-shrink: 0;
+}
+
+.save__memory__dialog__text {
+  font-size: 14px;
+  line-height: 150%;
+  font-family: 'PressStart2P';
+  text-transform: uppercase;
+}
+
+.close__memory__dialog__button {
+  width: 100%;
+}
+
+/* Начиная с 768px меняются отступ шапки и ширина кнопки сохранения. */
+@media (width >= 768px) {
+  .header {
+    margin-bottom: 98px;
+  }
+  
+  .save__memory__button {
+    inline-size: 335px;
+  }
 }

@@ -1,1 +1,41 @@
 /* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+:root {
+    --main-color: #000;
+    --el-bg-color: rgba(255, 255, 255, 1);
+    --image-title-text-stroke-color: rgba(255, 255, 255, 1);
+    --card-gap: 52px;
+    --default-font-weight: 400;
+    --bold-font-weight: 785;
+    --gradient-linear-repeated-main-color: #d3d3d3;
+    --gradient-linear-top-color: #e7e7e7;
+    --gradient-linear-bottom-color: #1a1a1a;
+    /* Первые два слоя рисуют сетку: 2px серого и 2px прозрачного в каждом направлении. Третий слой затемняет фон сверху вниз. */
+    --bg-image:
+        repeating-linear-gradient(
+            to right,
+            var(--gradient-linear-repeated-main-color) 0px,
+            var(--gradient-linear-repeated-main-color) 2px,
+            transparent 2px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            var(--gradient-linear-repeated-main-color) 0px,
+            var(--gradient-linear-repeated-main-color) 2px,
+            transparent 2px,
+            transparent 4px
+        ),
+        linear-gradient(
+            to bottom,
+            var(--gradient-linear-top-color) 0.01%,
+            var(--gradient-linear-bottom-color) 100%
+        );
+    /* clamp даёт шапке и карточкам общую плавную ширину от 375px до 700px. */
+    --el-inline-size: clamp(23.438rem, 16.285rem + 30.516vw, 43.75rem);
+    /* Здесь первая граница больше последней, поэтому высота шапки фактически держится на минимуме. */
+    --header-block-size: clamp(20.438rem, 21.736rem + -5.54vw, 16.75rem);
+    --header-title-font-size: clamp(3.063rem, 2.71rem + 1.502vw, 4.063rem);
+    --header-subtitle-font-size: clamp(14px, calc(10.831px + 0.845vw), 23px);
+    --card-title-font-size: 18px;
+    --animation-fill-color: rgba(255, 0, 0, 1);
+}

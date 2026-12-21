@@ -9,3 +9,92 @@
 ✦ button__text — для обозначения текстового элемента внутри кнопки
 
 */
+/* После лайка группа сердца увеличивается до 125% за один цикл. */
+@keyframes heart-grow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.25);
+  }
+}
+
+/* Искры на короткое время становятся видимыми. */
+@keyframes sparks-blink {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* По умолчанию середина и тело прозрачны. transition задаёт плавное возвращение заливки. */
+.card__icon-button .heart .contour {
+  transition: fill 0.1s linear;
+}
+
+.card__icon-button .heart .core {
+  fill: transparent;
+  transition: fill 0.3s linear 0.03s;
+}
+
+.card__icon-button .heart .main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.card__icon-button .heart .sparks {
+  opacity: 0;
+}
+
+/* При наведении сначала закрашивается середина, затем с задержкой 0.05s тело. */
+.heart:hover .core {
+  transition: fill 0.3s linear;
+  fill: var(--main-color);
+}
+
+.heart:hover .main-body {
+  transition: fill 0.3s linear 0.05s;
+  fill: var(--main-color);
+}
+
+/* Пока кнопку держат нажатой, середина и тело получают красную заливку. */
+.card__icon-button:active .heart .core {
+  transition: fill 0.3s linear;
+  fill: var(--animation-fill-color);
+}
+
+.card__icon-button:active .heart .main-body {
+  transition: fill 0.3s linear 0.05s;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon {
+  transform-origin: center;
+}
+
+/* Класс is-liked добавляет скрипт после клика: сердце растёт, затем вспыхивают искры. */
+.like-icon.is-liked .heart {
+  animation: heart-grow 0.3s ease-in 0.1s 1;
+}
+
+.like-icon.is-liked .sparks {
+  animation: sparks-blink 0.3s ease-in 0.3s 1;
+}
+
+/* После клика краснеют середина, тело и контур с разными задержками. */
+.like-icon.is-liked .heart .main-body {
+    transition: fill 0.3s linear 0.05s;
+    fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .heart .core {
+    transition: fill 0.3s linear;
+    fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .heart  .contour {
+    transition: fill 0.3s linear 0.06s;
+    fill: var(--animation-fill-color);
+}
